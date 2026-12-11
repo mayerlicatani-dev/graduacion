@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Graduación de Ariana Catani</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .meme-graduacion {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            margin: 15px auto 0;
+            display: block;
+            border-radius: 12px;
+            animation: appear 1.2s ease;
+        }
+
+        :root {
+            --bg: #fff4f1;
+            --card: #fffaf6;
+            --primary: #a65d70;
+            --secondary: #d8a77c;
+            --text: #573b43;
+            --field: #fff;
+            --cover: #a65d70;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            transition: background .5s;
+        }
+
+        /* =========================
+   SOBRE DE BIENVENIDA
+========================= */
+
+        .intro {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff0ed, #f5dce0);
+            transition: opacity .8s, transform .8s;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            color: #814657;
+            margin-bottom: 8px;
+        }
+
+        .intro p {
+            color: #805f68;
+            font-size: 14px;
+        }
+
+        .envelope-button {
+            border: 0;
+            background: none;
+            cursor: pointer;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .envelope {
+            position: relative;
+            width: min(310px, 75vw);
+            height: 190px;
+            background: #bd788b;
+            border-radius: 5px;
+            box-shadow: 0 15px 35px #85515c44;
+            perspective: 700px;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 155px solid #d99aa9;
+            border-right: 155px solid #e6afba;
+            border-top: 100px solid transparent;
+            border-bottom: 0;
+            z-index: 3;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 155px solid transparent;
+            border-right: 155px solid transparent;
+            border-top: 115px solid #e8b5c0;
+            transform-origin: top;
+            transition: transform .9s;
+            z-index: 4;
+        }
+
+        .seal {
+            position: absolute;
+            z-index: 5;
+            top: 73px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 48px;
+            height: 48px;
+            background: #d8a77c;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 3px 8px #0002;
+        }
+
+        .envelope-letter {
+            position: absolute;
+            z-index: 2;
+            background: #fff9f2;
+            width: 82%;
+            height: 135px;
+            left: 9%;
+            bottom: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #a65d70;
+            font-size: 21px;
+            transition: transform 1s;
+        }
+
+        .envelope-button:focus-visible {
+            outline: 3px solid #a65d70;
+            border-radius: 12px;
+        }
+
+        .envelope-button.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-button.open .envelope-letter {
+            transform: translateY(-105px);
+        }
+
+        .tap {
+            margin-top: 24px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            color: #a65d70;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: .4;
+            }
+        }
+
+        .intro.hide {
+            opacity: 0;
+            transform: scale(1.15);
+            pointer-events: none;
+        }
+
+        /* =========================
+   GLOBOS ANIMADOS
+========================= */
+
+        .balloons {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -130px;
+            width: 38px;
+            height: 48px;
+            border-radius: 50%;
+            animation: fly 4.5s ease-in forwards;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 65px;
+            background: #b69b9b;
+            top: 46px;
+            left: 50%;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-55vh) rotate(15deg);
+            }
+
+            100% {
+                transform: translateY(-125vh) rotate(-15deg);
+            }
+        }
+
+        /* =========================
+   INVITACIÓN
+========================= */
+
+        .invitation {
+            display: none;
+            padding: 25px 15px 45px;
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .invitation.show {
+            display: block;
+            animation: appear 1s forwards;
+        }
+
+        @keyframes appear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .card {
+            max-width: 560px;
+            margin: auto;
+            padding: 45px 28px;
+            background: var(--card);
+            border: 1px solid var(--secondary);
+            outline: 5px solid var(--card);
+            box-shadow: 0 0 0 7px var(--secondary),
+                0 15px 40px #0001;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            transition: background .4s;
+        }
+
+        .kicker {
+            color: var(--primary);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-style: italic;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 8vw, 48px);
+            line-height: 1.1;
+            color: var(--text);
+            margin: 17px 0;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        .career {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .when {
+            padding: 28px 0;
+            border-top: 1px solid var(--secondary);
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        .day {
+            font-family: 'Playfair Display', serif;
+            font-size: 85px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .month {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        .hour {
+            margin-top: 10px;
+        }
+
+        .where {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 22px;
+        }
+
+        .map {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .map:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .gift {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .gift-sub {
+            line-height: 1.8;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        .dress {
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 18px;
+        }
+
+        /* =========================
+   CAMBIAR ESTILO
+========================= */
+
+        .styles {
+            padding: 17px;
+            border-radius: 12px;
+            background: var(--bg);
+        }
+
+        .styles p {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 0 14px;
+        }
+
+        .style-options {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .style-btn {
+            border: 2px solid transparent;
+            border-radius: 30px;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            background: white;
+            color: #573b43;
+        }
+
+        .style-btn.active {
+            border-color: var(--primary);
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        /* =========================
+   CONFIRMACIÓN
+========================= */
+
+        .rsvp {
+            background: var(--primary);
+            color: white;
+            padding: 27px 20px;
+            border-radius: 8px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .rsvp h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 27px;
+            margin: 0;
+        }
+
+        .until {
+            text-align: center;
+            font-size: 13px;
+            margin: -8px 0 0;
+        }
+
+        .rsvp label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .rsvp input,
+        .rsvp select {
+            width: 100%;
+            min-height: 48px;
+            padding: 10px;
+            font: inherit;
+            border: 0;
+            border-radius: 5px;
+            background: var(--field);
+            color: #333;
+        }
+
+        .btn {
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 5px;
+        }
+
+        .btn[aria-disabled="true"] {
+            opacity: .5;
+            pointer-events: none;
+        }
+
+        .hint {
+            font-size: 12px;
+            text-align: center;
+            min-height: 14px;
+        }
+
+        @media(max-width:420px) {
+            .card {
+                padding: 38px 19px;
+            }
+
+            .day {
+                font-size: 70px;
+            }
+
+            .name {
+                font-size: 34px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SOBRE INICIAL -->
+
+    <section class="intro" id="intro">
+
+        <h2>¡Tengo una sorpresa para ti! 💌</h2>
+
+        <p>Has recibido una invitación muy especial.</p>
+
+        <button class="envelope-button" id="openEnvelope" aria-label="Abrir invitación">
+
+            <div class="envelope">
+                <div class="envelope-letter">Una invitación especial</div>
+                <div class="flap"></div>
+                <div class="seal">♥</div>
+            </div>
+
+        </button>
+
+        <div class="tap">TOCA EL SOBRE PARA ABRIRLO</div>
+
+    </section>
+
+    <!-- INVITACIÓN -->
+
+    <main class="invitation" id="invitation">
+
+        <div class="card">
+
+            <header>
+
+                <div class="kicker">¡ME GRADÚO POR FIN! 🎓💗</div>
+                <img src="meme.png" alt="¡Por fin me gradúo!" class="meme-graduacion">
+                <h1>Celebra conmigo mi graduación 👩‍💻</h1>
+
+                <div class="name">Ariana Catani</div>
+
+                <p class="career">
+                    Una meta cumplida, un sueño hecho realidad.
+                </p>
+
+            </header>
+
+            <section>
+
+                <div class="when">
+
+                    <div class="day">19</div>
+
+                    <div class="month">de diciembre del 2026</div>
+
+                    <div class="hour">3 PM</div>
+
+                </div>
+
+                <div class="where">
+
+                    <p><strong>📍 Lugar: Mi casa obvi</strong></p>
+
+                    <a class="map" href="https://maps.app.goo.gl/SCgXkT1hmKp96giw9" target="_blank" rel="noopener">
+                        ¿Dónde es mi casa? 🏡
+                    </a>
+
+                </div>
+
+            </section>
+
+            <section>
+
+                <div class="gift">
+                    Tu presencia es mi mejor regalo 💗
+                </div>
+
+                <p class="gift-sub">
+                    Trae contigo tu TRAGO o snack favorito para compartir.
+                    Necesito que el buen ambiente venga con ustedes,
+                    agarrado de la mano. 🥂
+                </p>
+
+                <div class="dress">
+                    ✨ Vestimenta: Semiformal y cómodo ✨
+                </div>
+
+            </section>
+
+            <!-- CONFIRMACIÓN -->
+
+            <section class="rsvp">
+
+                <h2>Confirma tu asistencia 💌</h2>
+
+                <p class="until">Antes del 18 de diciembre</p>
+
+                <div>
+
+                    <label for="nombre">Tu nombre</label>
+
+                    <input id="nombre" type="text" autocomplete="name" placeholder="Nombre" required>
+
+                </div>
+
+                <div>
+
+                    <label for="personas">¿Cuántas personas van?</label>
+
+                    <select id="personas">
+                        <option value="1">1 persona</option>
+                        <option value="2">2 personas</option>
+                    </select>
+
+                </div>
+                <a id="enviar" class="btn" href="#" target="_blank" rel="noopener" aria-disabled="true">
+                    Da click aqui para confirmar por WhatsApp 💚
+                </a>
+
+                <p class="hint" id="hint">
+                    Escribe tu nombre para activar el botón.
+                </p>
+
+            </section>
+
+            <footer>
+                <p style="font-family:'Playfair Display',serif;
+              font-style:italic;color:var(--primary)">
+                    ¡Te espero para celebrar juntos! 🥂
+                </p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- CONTENEDOR DE GLOBOS -->
+
+    <div class="balloons" id="balloons"></div>
+
+    <script>
+
+        const openEnvelope = document.getElementById('openEnvelope');
+        const intro = document.getElementById('intro');
+        const invitation = document.getElementById('invitation');
+        const balloons = document.getElementById('balloons');
+
+        let opened = false;
+
+        // ABRIR SOBRE
+
+        openEnvelope.addEventListener('click', () => {
+
+            if (opened) return;
+            opened = true;
+
+            openEnvelope.classList.add('open');
+
+            // Lanzar globos
+            const colors = [
+                '#e9a8b8',
+                '#d8b77b',
+                '#b7a0cf',
+                '#f2c6c0',
+                '#fff0c9',
+                '#bd788b'
+            ];
+
+            for (let i = 0; i < 22; i++) {
+
+                const balloon = document.createElement('div');
+
+                balloon.className = 'balloon';
+
+                balloon.style.left = (Math.random() * 100) + '%';
+
+                balloon.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                balloon.style.animationDelay =
+                    (Math.random() * 1.5) + 's';
+
+                balloon.style.animationDuration =
+                    (3.5 + Math.random() * 2) + 's';
+
+                balloons.appendChild(balloon);
+
+            }
+
+            setTimeout(() => {
+
+                intro.classList.add('hide');
+
+                setTimeout(() => {
+
+                    intro.style.display = 'none';
+                    invitation.classList.add('show');
+
+                    balloons.innerHTML = '';
+
+                }, 800);
+
+            }, 1000);
+
+        });
+
+        // CAMBIAR ESTILOS
+
+        const themes = {
+
+            rosa: {
+                bg: '#fff4f1',
+                card: '#fffaf6',
+                primary: '#a65d70',
+                secondary: '#d8a77c',
+                text: '#573b43',
+                cover: '#a65d70'
+            },
+
+            lila: {
+                bg: '#f2edfa',
+                card: '#fffaff',
+                primary: '#80639d',
+                secondary: '#c1a5d7',
+                text: '#493957',
+                cover: '#80639d'
+            },
+
+            dorado: {
+                bg: '#f5efdf',
+                card: '#fffaf0',
+                primary: '#96743a',
+                secondary: '#c5a35c',
+                text: '#44351f',
+                cover: '#96743a'
+            }
+
+        };
+
+        document.querySelectorAll('.style-btn').forEach(button => {
+
+            button.addEventListener('click', () => {
+
+                const theme = themes[button.dataset.style];
+
+                Object.entries(theme).forEach(([key, value]) => {
+
+                    document.documentElement.style.setProperty(
+                        '--' + key, value
+                    );
+
+                });
+
+                document.querySelectorAll('.style-btn')
+                    .forEach(btn => btn.classList.remove('active'));
+
+                button.classList.add('active');
+
+            });
+
+        });
+
+        // CONFIRMACIÓN WHATSAPP
+
+        const WHATSAPP = '593997547518';
+
+        const nombre = document.getElementById('nombre');
+        const personas = document.getElementById('personas');
+        const traigo = document.getElementById('traigo');
+        const enviar = document.getElementById('enviar');
+        const hint = document.getElementById('hint');
+
+        function actualizar() {
+
+            const n = nombre.value.trim();
+
+            let msg =
+                '¡Hola! Confirmo mi asistencia a tu graduación. ' +
+                'Soy ' + n +
+                ' y vamos ' + personas.value + ' persona(s).';
+
+            enviar.href =
+                'https://wa.me/' + WHATSAPP +
+                '?text=' + encodeURIComponent(msg);
+
+            enviar.setAttribute(
+                'aria-disabled',
+                n ? 'false' : 'true'
+            );
+
+            hint.textContent = n
+                ? ''
+                : 'Escribe tu nombre para activar el botón.';
+
+        }
+
+        [nombre, personas, traigo].forEach(element => {
+
+            element.addEventListener('input', actualizar);
+            element.addEventListener('change', actualizar);
+
+        });
+
+        actualizar();
+
+    </script>
+
+</body>
+
+</html>
